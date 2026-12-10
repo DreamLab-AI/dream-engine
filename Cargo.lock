@@ -89,6 +89,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "bech32"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32637268377fc7b10a8c6d51de3e7fba1ce5dd371a96e342b34e6078db558e7f"
+
+[[package]]
 name = "bit-set"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -697,11 +703,12 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "ontomark-compile"
-version = "0.8.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a9709fcc8a2322dbc0b98fc31d71f4f12bac1ffbc334629574695c6421c9ead"
+checksum = "f98134c06e3fc9806b83e8e3f0ee2c5616a82f37af233e2712b6ec0dfe763575"
 dependencies = [
  "anyhow",
+ "bech32",
  "hex",
  "indexmap",
  "ontomark-ngg1",
@@ -726,11 +733,12 @@ checksum = "2058af92365f7da7fba44c4e6cecee871899676e39b940653e4ffcb353e5baff"
 
 [[package]]
 name = "ontomark-parse"
-version = "0.1.3"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7ebd909350cc7bb94771f4b8ecf67a74688a4c75727db84598c010232a01400"
+checksum = "3b36427b67bdffc4663a8da7f49c16d4ddfcd62edff142db57bfe54d2865845f"
 dependencies = [
  "indexmap",
+ "serde",
  "sha2 0.11.1",
  "thiserror",
  "yaml-rust2",
