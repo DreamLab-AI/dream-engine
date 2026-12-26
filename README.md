@@ -18,6 +18,8 @@
 
 ---
 
+**Make a patch earn a review.** Freeze the baseline, run the same checks on both versions and inspect the judgement alongside the measurements. Failure fingerprints help identify repeat problems. The optional Jev screen compares hypotheses before a host spends time evaluating a candidate.
+
 ## What is dream-engine?
 
 dream-engine is a Rust library workspace and offline command line for evidence-gated repository improvement. A host freezes an experiment, asks a model for a patch and evaluates the baseline and candidate on the same testbed. The gate returns a verdict from measured evidence without calling a model. The host owns scheduling, model access, notifications and publication.
