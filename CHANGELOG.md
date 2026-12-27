@@ -5,6 +5,15 @@ published on its own; entries name the crate they apply to. Versions follow
 [Semantic Versioning](https://semver.org/) as Cargo applies it to `0.x`
 releases: a change that breaks the public API moves the minor number.
 
+## dream-core 0.5.1
+
+### Changed
+
+- `ontomark-compile` moves from 0.8 to 0.16. dream-core uses it only for the
+  secrets scan in `source`, and it is not part of the public API, so nothing a
+  host calls changes. The published 0.5.0 was the last crate that required the
+  0.8 line.
+
 ## dream-core 0.5.0 (unreleased)
 
 ### Breaking
