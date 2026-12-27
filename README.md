@@ -33,6 +33,12 @@ verdict from a bad patch, so infrastructure trouble is never read as a verdict
 on the model. A candidate may not touch the files that decide whether it
 passes ([ADR-DE-003](docs/adr/ADR-DE-003-protected-path-guard.md)).
 
+## Read a verdict before accepting a patch
+
+Suppose a candidate fixes an empty search and breaks ordinary searches. A single green test hides the regression. Put both cases in the frozen evaluation, inspect the baseline failures and compare the candidate’s failure fingerprints. If the experiment omitted ordinary searches, revise the evaluator and run a new experiment.
+
+A maintainer can attach the measurements to a pull request and use [VisionCraft](https://github.com/DreamLab-AI/visioncraft) to describe the expected behaviour. The host decides whether to open that request and who can merge it.
+
 ## How a night runs
 
 ```mermaid
@@ -142,7 +148,7 @@ A finished night is terminal, but publishing is not an exactly-once distributed 
 
 ## Where it sits in VisionFlow
 
-[VisionFlow](https://github.com/DreamLab-AI/VisionFlow) documents the estate's self-improvement loop. This repository owns the reusable, permissively licensed gate and execution components. [Agentbox](https://github.com/DreamLab-AI/agentbox/tree/main/services/dream-engine) owns its product-specific host and AGPL integration with identity, relay and notification services. A source pin or published crate does not establish that a running host has been rebuilt with it.
+[VisionFlow](https://github.com/DreamLab-AI/VisionFlow) records which projects have a configured host. Agentbox supplied the earlier integration and is now retired. Check the host schedule and the last completed experiment before assuming nightly runs have resumed.
 
 This is an independent Rust implementation. The former TypeScript tracking fork is historical lineage; it is not this workspace's implementation or release identity.
 
